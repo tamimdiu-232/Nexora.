@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: nexora
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /up
+    envVars:
+      - key: APP_NAME
+        value: Nexora
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: DB_CONNECTION
+        value: sqlite
+      - key: DB_DATABASE
+        value: /app/laravel-app/database/database.sqlite
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: LOG_CHANNEL
+        value: stack
+      - key: LOG_STACK
+        value: single,stderr
+      - key: AI_SERVICE_URL
+        value: http://127.0.0.1:8001
+      - key: AI_SERVICE_TOKEN
+        generateValue: true
+      - key: OCR_WORKERS
+        value: "1"
